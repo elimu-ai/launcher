@@ -162,6 +162,8 @@ class PlaceHolderFragment : Fragment() {
     private fun initializeDialog(literacySkill: LiteracySkill?, numeracySkill: NumeracySkill?) {
         Timber.i("initializeDialog")
 
+        playPressSound()
+
         var dialogTitle: String? = null
         if (false) { // TODO
             dialogTitle = "TABLET_NAVIGATION" // TODO
@@ -233,6 +235,7 @@ class PlaceHolderFragment : Fragment() {
                 // Open Application when pressing app icon
                 appIconImageView.setOnClickListener {
                     Timber.i("appIconImageView onClick")
+                    playPressSound()
                     val intent =
                         packageManager.getLaunchIntentForPackage(application.packageName)
                     intent?.let {
@@ -258,6 +261,10 @@ class PlaceHolderFragment : Fragment() {
                 appGridLayout.addView(appView, gridLayoutParams)
             }
         }
+    }
+
+    private fun playPressSound() {
+        (activity as? HomeScreensActivity)?.soundEffects?.playPress()
     }
 
     override fun onStart() {
