@@ -42,7 +42,7 @@ class HomeScreensActivity : AppCompatActivity() {
         checkIfAppstoreIsInstalled()
 
         // Create the adapter that will return a fragment for each of the primary sections of the activity.
-        mSectionPagerAdapter = SectionPagerAdapter(this, applications)
+        mSectionPagerAdapter = SectionPagerAdapter(this)
 
         // Set up the ViewPager with the sections adapter.
         binding.container.setAdapter(mSectionPagerAdapter)
@@ -209,6 +209,6 @@ class HomeScreensActivity : AppCompatActivity() {
 
         const val WIDTH_INCREMENT: Double = 0.1
 
-        private val applications: MutableList<ApplicationGson> by lazy { mutableListOf() }
+        internal val applications: MutableList<ApplicationGson> by lazy { mutableListOf() }
     }
 }
