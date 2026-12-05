@@ -23,7 +23,10 @@ import timber.log.Timber
 
 class PlaceHolderFragment : Fragment() {
 
-    private val apps: MutableList<ApplicationGson> = mutableListOf()
+    // Read from the Activity's list instead of keeping a copy in the Fragment, since a copy is lost
+    // when the system re-creates the Fragment (e.g. after rotating the device)
+    private val apps: List<ApplicationGson>
+        get() = HomeScreensActivity.applications
 
     // Skill: Tablet navigation
     private var tabletNavigationImageView: ImageView? = null
@@ -310,12 +313,11 @@ class PlaceHolderFragment : Fragment() {
         private const val ARG_SECTION_NUMBER = "section_number"
 
 
-        fun newInstance(sectionNumber: Int, apps: MutableList<ApplicationGson>): PlaceHolderFragment {
+        fun newInstance(sectionNumber: Int): PlaceHolderFragment {
             val fragment = PlaceHolderFragment()
             val args = Bundle()
             args.putInt(ARG_SECTION_NUMBER, sectionNumber)
             fragment.arguments = args
-            fragment.apps.addAll(apps)
             return fragment
         }
     }
