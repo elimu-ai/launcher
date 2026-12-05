@@ -20,9 +20,14 @@ class SoundEffects(context: Context) {
         .build()
 
     private val pressSoundId = soundPool.load(context, R.raw.press, 1)
+    private val swipeSoundId = soundPool.load(context, R.raw.swipe, 1)
 
     fun playPress() {
         play(pressSoundId)
+    }
+
+    fun playSwipe() {
+        play(swipeSoundId)
     }
 
     fun release() {

@@ -18,6 +18,7 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.afollestad.materialdialogs.MaterialDialog
 import timber.log.Timber
@@ -90,6 +91,11 @@ class HomeScreensActivity : AppCompatActivity() {
 
                 override fun onPageScrollStateChanged(state: Int) {
                     Timber.i("onPageScrollStateChanged")
+
+                    // Only dragging is caused by the user; the page may also be scrolled programmatically
+                    if (state == ViewPager2.SCROLL_STATE_DRAGGING) {
+                        soundEffects.playSwipe()
+                    }
                 }
             })
             binding.dotIndicator.attachTo(it)
