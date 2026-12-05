@@ -8,6 +8,7 @@ import android.animation.ObjectAnimator
 import android.animation.ValueAnimator
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.media.AudioManager
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -162,6 +163,8 @@ class PlaceHolderFragment : Fragment() {
     private fun initializeDialog(literacySkill: LiteracySkill?, numeracySkill: NumeracySkill?) {
         Timber.i("initializeDialog")
 
+        playPressSound()
+
         var dialogTitle: String? = null
         if (false) { // TODO
             dialogTitle = "TABLET_NAVIGATION" // TODO
@@ -177,6 +180,8 @@ class PlaceHolderFragment : Fragment() {
             .title(dialogTitle ?: "")
             .titleGravity(GravityEnum.CENTER)
             .show()
+        // The dialog has its own window, so the volume stream needs to be set here as well
+        materialDialog.volumeControlStream = AudioManager.STREAM_MUSIC
 
         val customView = materialDialog.customView
         val appGridLayout = customView!!.findViewById<GridLayout>(R.id.appGridLayout)
@@ -233,6 +238,7 @@ class PlaceHolderFragment : Fragment() {
                 // Open Application when pressing app icon
                 appIconImageView.setOnClickListener {
                     Timber.i("appIconImageView onClick")
+                    playPressSound()
                     val intent =
                         packageManager.getLaunchIntentForPackage(application.packageName)
                     intent?.let {
@@ -258,6 +264,10 @@ class PlaceHolderFragment : Fragment() {
                 appGridLayout.addView(appView, gridLayoutParams)
             }
         }
+    }
+
+    private fun playPressSound() {
+        (activity as? HomeScreensActivity)?.soundEffects?.playPress()
     }
 
     override fun onStart() {

@@ -26,6 +26,7 @@
     <!-- Shortcut to the Kukariri app (hidden until the app is installed) -->
     <ImageView
         android:id="@+id/kukaririShortcutImageView"
+        android:soundEffectsEnabled="false"
         android:layout_width="@dimen/dialog_view_app_item_size"
         android:layout_height="@dimen/dialog_view_app_item_size"
         android:layout_marginStart="@dimen/activity_horizontal_margin"

@@ -11,12 +11,14 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Point
+import android.media.AudioManager
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.afollestad.materialdialogs.MaterialDialog
 import timber.log.Timber
@@ -28,12 +30,19 @@ class HomeScreensActivity : AppCompatActivity() {
     private lateinit var binding: ActivityHomeScreensBinding
     private var mSectionPagerAdapter: SectionPagerAdapter? = null
 
+    internal lateinit var soundEffects: SoundEffects
+        private set
+
     private var isRightToLeft = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeScreensBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        soundEffects = SoundEffects(this)
+        // Let the hardware volume buttons control the volume of the audio effects
+        volumeControlStream = AudioManager.STREAM_MUSIC
 
         window.decorView.systemUiVisibility =
             View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
@@ -82,6 +91,11 @@ class HomeScreensActivity : AppCompatActivity() {
 
                 override fun onPageScrollStateChanged(state: Int) {
                     Timber.i("onPageScrollStateChanged")
+
+                    // Only dragging is caused by the user; the page may also be scrolled programmatically
+                    if (state == ViewPager2.SCROLL_STATE_DRAGGING) {
+                        soundEffects.playSwipe()
+                    }
                 }
             })
             binding.dotIndicator.attachTo(it)
@@ -144,6 +158,7 @@ class HomeScreensActivity : AppCompatActivity() {
             kukaririShortcut.visibility = View.VISIBLE
             kukaririShortcut.setOnClickListener {
                 Timber.i("kukaririShortcutImageView onClick")
+                soundEffects.playPress()
                 val intent = packageManager.getLaunchIntentForPackage(BuildConfig.KUKARIRI_APPLICATION_ID)
                 intent?.let {
                     it.addCategory(Intent.CATEGORY_LAUNCHER)
@@ -156,6 +171,11 @@ class HomeScreensActivity : AppCompatActivity() {
             kukaririShortcut.visibility = View.GONE
             kukaririShortcut.setOnClickListener(null)
         }
+    }
+
+    override fun onDestroy() {
+        soundEffects.release()
+        super.onDestroy()
     }
 
     private fun checkIfAppstoreIsInstalled() {
