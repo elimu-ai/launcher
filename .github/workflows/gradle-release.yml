@@ -127,6 +127,7 @@ jobs:
         uses: softprops/action-gh-release@v3.0.0
         with:
           tag_name: '${{ needs.create_git_tag.outputs.tagName }}'
+          generate_release_notes: true
           files: |
             app/build/outputs/apk/release/ai.elimu.launcher-${{ needs.create_git_tag.outputs.tagName }}.apk
             app/build/outputs/apk/release/ai.elimu.launcher-${{ needs.create_git_tag.outputs.tagName }}.apk.md5
