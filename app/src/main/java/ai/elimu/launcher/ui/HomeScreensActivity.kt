@@ -10,6 +10,7 @@ import ai.elimu.model.v2.gson.application.ApplicationGson
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Point
 import android.media.AudioManager
 import android.os.Bundle
@@ -35,6 +36,8 @@ class HomeScreensActivity : AppCompatActivity() {
 
     private var isRightToLeft = false
 
+    private var isPortrait = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityHomeScreensBinding.inflate(layoutInflater)
@@ -59,11 +62,21 @@ class HomeScreensActivity : AppCompatActivity() {
         isRightToLeft =
             Locale.getDefault().layoutDirection == View.LAYOUT_DIRECTION_RTL
 
-        //Increase the width of the background image to apply the parallax effect
-        updateBackgroundImageWidth()
+        // Scroll vertically in portrait mode, and horizontally in landscape mode.
+        // (The Activity is re-created when the device is rotated, so this is only needed once.)
+        isPortrait = resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
+        if (isPortrait) {
+            binding.container.orientation = ViewPager2.ORIENTATION_VERTICAL
+            showDotIndicatorAlongRightEdge()
+        }
 
+        // Increase the size of the background image to apply the parallax effect
+        updateBackgroundImageSize()
+
+        // The parallax effect follows the scroll direction
+        val scrollLength = if (isPortrait) displayHeight else displayWidth
         val pageTranslation =
-            (displayWidth * WIDTH_INCREMENT / (mSectionPagerAdapter!!.itemCount - 1)).toInt()
+            (scrollLength * WIDTH_INCREMENT / (mSectionPagerAdapter!!.itemCount - 1)).toInt()
 
         binding.container.let {
             it.registerOnPageChangeCallback(object : OnPageChangeCallback() {
@@ -75,13 +88,18 @@ class HomeScreensActivity : AppCompatActivity() {
                     Timber.i("onPageScrolled")
 
                     if (positionOffset >= -1 && positionOffset <= 1) {
-                        var translationX = -((position + positionOffset) * pageTranslation).toInt()
+                        var translation = -((position + positionOffset) * pageTranslation).toInt()
 
-                        if (isRightToLeft) {
-                            translationX = -(translationX + this@HomeScreensActivity.displayWidth * WIDTH_INCREMENT).toInt()
+                        if (isPortrait) {
+                            // Vertical scrolling is not mirrored in right-to-left languages
+                            binding.background.translationY = translation.toFloat()
+                        } else {
+                            if (isRightToLeft) {
+                                translation = -(translation + this@HomeScreensActivity.displayWidth * WIDTH_INCREMENT).toInt()
+                            }
+
+                            binding.background.translationX = translation.toFloat()
                         }
-
-                        binding.background.translationX = translationX.toFloat()
                     }
                 }
 
@@ -199,14 +217,40 @@ class HomeScreensActivity : AppCompatActivity() {
         }
     }
 
-    private fun updateBackgroundImageWidth() {
-        val backgroundWidth = (displayWidth * (1 + WIDTH_INCREMENT)).toInt()
-        val layoutParams =
+    /**
+     * Makes the background image larger than the screen, in the direction of the scrolling,
+     * so that it can be moved to create a parallax effect.
+     */
+    private fun updateBackgroundImageSize() {
+        val layoutParams = if (isPortrait) {
+            val backgroundHeight = (displayHeight * (1 + WIDTH_INCREMENT)).toInt()
+            ConstraintLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, backgroundHeight)
+        } else {
+            val backgroundWidth = (displayWidth * (1 + WIDTH_INCREMENT)).toInt()
             ConstraintLayout.LayoutParams(backgroundWidth, ViewGroup.LayoutParams.MATCH_PARENT)
+        }
         binding.background.layoutParams = layoutParams
-        if (isRightToLeft) {
+        if (isRightToLeft && !isPortrait) {
             binding.background.translationX =
                 -(displayWidth * WIDTH_INCREMENT).toFloat()
+        }
+    }
+
+    /**
+     * The dot indicator is horizontal by design. In portrait mode, where the pages are scrolled
+     * vertically, it is rotated and moved from the bottom of the screen to the right edge instead.
+     */
+    private fun showDotIndicatorAlongRightEdge() {
+        binding.dotIndicator.apply {
+            rotation = 90f
+            // The dots are added after the first layout pass, so the indicator's size has to be
+            // re-checked every time it changes (otherwise the spacing to the screen edge is off)
+            addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                val margin = resources.getDimension(R.dimen.activity_vertical_margin)
+                // Before the rotation, the indicator is centered horizontally at the bottom
+                translationX = binding.root.width / 2f - height / 2f - margin
+                translationY = -(binding.root.height / 2f - height / 2f - margin)
+            }
         }
     }
 
@@ -215,6 +259,13 @@ class HomeScreensActivity : AppCompatActivity() {
             val displaySize = Point()
             windowManager.defaultDisplay.getSize(displaySize)
             return displaySize.x
+        }
+
+    private val displayHeight: Int
+        get() {
+            val displaySize = Point()
+            windowManager.defaultDisplay.getSize(displaySize)
+            return displaySize.y
         }
 
     @SuppressLint("MissingSuperCall")
