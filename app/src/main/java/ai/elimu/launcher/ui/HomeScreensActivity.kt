@@ -19,7 +19,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
-import androidx.core.view.doOnLayout
 import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.afollestad.materialdialogs.MaterialDialog
@@ -244,7 +243,9 @@ class HomeScreensActivity : AppCompatActivity() {
     private fun showDotIndicatorAlongRightEdge() {
         binding.dotIndicator.apply {
             rotation = 90f
-            doOnLayout {
+            // The dots are added after the first layout pass, so the indicator's size has to be
+            // re-checked every time it changes (otherwise the spacing to the screen edge is off)
+            addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
                 val margin = resources.getDimension(R.dimen.activity_vertical_margin)
                 // Before the rotation, the indicator is centered horizontally at the bottom
                 translationX = binding.root.width / 2f - height / 2f - margin
