@@ -5,4 +5,7 @@
     <color name="colorAccent">#679BBE</color>
 
     <color name="deep_purple_lighten_1">#7E57C2</color>
+
+    <color name="star_white">#FFFFFF</color>
+    <color name="star_yellow">#FFEB3B</color>
 </resources>
