@@ -9,14 +9,27 @@
     android:fitsSystemWindows="true"
     tools:context=".ui.HomeScreensActivity">
 
-    <ImageView
+    <!-- The background image and the blinking stars are moved together (parallax effect) -->
+    <FrameLayout
         android:id="@+id/background"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:layout_constraintStart_toStartOf="parent"
-        android:src="@drawable/background"
-        android:contentDescription="@string/content_desc_background"
-        android:scaleType="centerCrop"/>
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:id="@+id/backgroundImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/background"
+            android:contentDescription="@string/content_desc_background"
+            android:scaleType="centerCrop"/>
+
+        <ai.elimu.launcher.ui.BlinkingStarsView
+            android:id="@+id/blinkingStars"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"/>
+    </FrameLayout>
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/container"
