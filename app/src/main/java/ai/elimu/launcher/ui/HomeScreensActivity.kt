@@ -1,7 +1,5 @@
 package ai.elimu.launcher.ui
 
-import ai.elimu.common.utils.ui.setLightStatusBar
-import ai.elimu.common.utils.ui.setStatusBarColorCompat
 import ai.elimu.launcher.BuildConfig
 import ai.elimu.launcher.R
 import ai.elimu.launcher.databinding.ActivityHomeScreensBinding
@@ -19,6 +17,9 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.viewpager2.widget.ViewPager2
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
 import com.afollestad.materialdialogs.MaterialDialog
@@ -47,8 +48,7 @@ class HomeScreensActivity : AppCompatActivity() {
         // Let the hardware volume buttons control the volume of the audio effects
         volumeControlStream = AudioManager.STREAM_MUSIC
 
-        window.decorView.systemUiVisibility =
-            View.SYSTEM_UI_FLAG_LAYOUT_STABLE or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+        hideStatusBar()
 
         // Check if the elimu.ai Appstore is already installed
         checkIfAppstoreIsInstalled()
@@ -149,10 +149,26 @@ class HomeScreensActivity : AppCompatActivity() {
             Toast.makeText(applicationContext, "cursor == null", Toast.LENGTH_LONG).show()
         }
         Timber.i("applications.size(): %s", applications.size)
+    }
 
-        window.apply {
-            setLightStatusBar()
-            setStatusBarColorCompat(R.color.colorPrimaryDark)
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+
+        // The status bar may re-appear after a dialog or another app has been in focus
+        if (hasFocus) {
+            hideStatusBar()
+        }
+    }
+
+    /**
+     * Hides the status bar, to prevent notifications and icons from distracting the student.
+     * It can still be revealed temporarily by swiping down from the top of the screen.
+     */
+    private fun hideStatusBar() {
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.statusBars())
         }
     }
 
