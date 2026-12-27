@@ -45,6 +45,8 @@ class PlaceHolderFragment : Fragment() {
 
     private var egraSyllableNamingImageView: ImageView? = null
 
+    private var egraFamiliarWordReadingImageView: ImageView? = null
+
 
     // Skills: EGMA
     private var egmaOralCountingContainer: ConstraintLayout? = null
@@ -145,6 +147,14 @@ class PlaceHolderFragment : Fragment() {
             egraSyllableNamingImageView?.setOnClickListener {
                 Timber.i("egraSyllableNamingImageView onClick")
                 // Syllable Naming and Familiar Word Reading
+                initializeDialog(LiteracySkill.FAMILIAR_WORD_READING, null)
+            }
+
+            egraFamiliarWordReadingImageView =
+                rootView.findViewById(R.id.egraFamiliarWordReadingImageView)
+            egraFamiliarWordReadingImageView?.setOnClickListener {
+                Timber.i("egraFamiliarWordReadingImageView onClick")
+                // Familiar Word Reading
                 initializeDialog(LiteracySkill.FAMILIAR_WORD_READING, null)
             }
 
