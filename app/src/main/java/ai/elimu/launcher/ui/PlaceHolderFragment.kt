@@ -1,5 +1,6 @@
 package ai.elimu.launcher.ui
 
+import ai.elimu.launcher.BuildConfig
 import ai.elimu.launcher.R
 import ai.elimu.model.v2.enums.content.LiteracySkill
 import ai.elimu.model.v2.enums.content.NumeracySkill
@@ -243,12 +244,15 @@ class PlaceHolderFragment : Fragment() {
                         packageManager.getLaunchIntentForPackage(application.packageName)
                     intent?.let {
                         intent.addCategory(Intent.CATEGORY_LAUNCHER)
-                        // Let apps that support it open directly into the selected skill
-                        literacySkill?.let { skill -> intent.putExtra(EXTRA_LITERACY_SKILL, skill.name) }
-                        numeracySkill?.let { skill -> intent.putExtra(EXTRA_NUMERACY_SKILL, skill.name) }
-                        // Clear the task, since an app which is already running would otherwise be
-                        // brought to the front without receiving the extras
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
+                        // Open Filamu directly into the selected skill
+                        if (application.packageName == BuildConfig.FILAMU_APPLICATION_ID) {
+                            literacySkill?.let { skill -> intent.putExtra(EXTRA_LITERACY_SKILL, skill.name) }
+                            numeracySkill?.let { skill -> intent.putExtra(EXTRA_NUMERACY_SKILL, skill.name) }
+                            // Clear the task, since an app which is already running would otherwise
+                            // be brought to the front without receiving the extras
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+                        }
                         startActivity(intent)
                     } ?: Timber.w("No launch intent found for package: ${application.packageName}")
 
