@@ -146,8 +146,8 @@ class PlaceHolderFragment : Fragment() {
                 rootView.findViewById(R.id.egraSyllableNamingImageView)
             egraSyllableNamingImageView?.setOnClickListener {
                 Timber.i("egraSyllableNamingImageView onClick")
-                // Syllable Naming and Familiar Word Reading
-                initializeDialog(LiteracySkill.FAMILIAR_WORD_READING, null)
+                // Syllable Naming
+                initializeDialog(LiteracySkill.SYLLABLE_NAMING, null)
             }
 
             egraFamiliarWordReadingImageView =
