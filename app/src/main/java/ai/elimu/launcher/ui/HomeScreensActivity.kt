@@ -9,12 +9,15 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.graphics.Color
 import android.graphics.Point
 import android.media.AudioManager
 import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.SystemBarStyle
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.view.WindowCompat
@@ -40,6 +43,11 @@ class HomeScreensActivity : AppCompatActivity() {
     private var isPortrait = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Draw behind the system bars and the camera cutout, so that no blank bars are left on screen
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         super.onCreate(savedInstanceState)
         binding = ActivityHomeScreensBinding.inflate(layoutInflater)
         setContentView(binding.root)
@@ -264,8 +272,11 @@ class HomeScreensActivity : AppCompatActivity() {
             addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
                 val margin = resources.getDimension(R.dimen.activity_vertical_margin)
                 // Before the rotation, the indicator is centered horizontally at the bottom
-                translationX = binding.root.width / 2f - height / 2f - margin
-                translationY = -(binding.root.height / 2f - height / 2f - margin)
+                val content = binding.content
+                val contentWidth = content.width - content.paddingLeft - content.paddingRight
+                val contentHeight = content.height - content.paddingTop - content.paddingBottom
+                translationX = contentWidth / 2f - height / 2f - margin
+                translationY = -(contentHeight / 2f - height / 2f - margin)
             }
         }
     }
