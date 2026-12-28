@@ -73,6 +73,11 @@ class PlaceHolderFragment : Fragment() {
         )
         val rootView = inflater.inflate(layoutIdentifier, container, false)
 
+        (rootView as SkillTrailsLayout).apply {
+            hasPreviousPage = sectionNumber!! > 1
+            hasNextPage = sectionNumber < SectionPagerAdapter.PAGE_COUNT
+        }
+
         if (sectionNumber == 1) {
             // 1. Tablet navigation
 
