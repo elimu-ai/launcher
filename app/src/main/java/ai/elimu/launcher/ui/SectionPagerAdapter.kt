@@ -12,6 +12,10 @@ class SectionPagerAdapter(
     }
 
     override fun getItemCount(): Int {
-        return 4
+        return PAGE_COUNT
+    }
+
+    companion object {
+        const val PAGE_COUNT = 4
     }
 }
