@@ -6,7 +6,6 @@
     android:id="@+id/main_content"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
     tools:context=".ui.HomeScreensActivity">
 
     <!-- The background image and the blinking stars are moved together (parallax effect) -->
@@ -31,42 +30,50 @@
             android:importantForAccessibility="no"/>
     </FrameLayout>
 
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/container"
+    <!-- Unlike the background, the content is kept clear of the system bars and the camera cutout -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/content"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent"
+        android:fitsSystemWindows="true">
 
-    <!-- Shortcut to the Kukariri app (hidden until the app is installed) -->
-    <ImageView
-        android:id="@+id/kukaririShortcutImageView"
-        android:soundEffectsEnabled="false"
-        android:layout_width="@dimen/dialog_view_app_item_size"
-        android:layout_height="@dimen/dialog_view_app_item_size"
-        android:layout_marginStart="@dimen/activity_horizontal_margin"
-        android:layout_marginTop="@dimen/activity_vertical_margin"
-        android:contentDescription="@string/content_desc_kukariri_shortcut"
-        android:alpha="0.8"
-        android:visibility="gone"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:ignore="ImageContrastCheck"
-        tools:src="@mipmap/ic_launcher"
-        tools:visibility="visible" />
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
 
-    <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
-        android:id="@+id/dotIndicator"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/activity_vertical_margin"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:dotsColor="#CCFFFFFF"
-        app:dotsCornerRadius="8dp"
-        app:dotsSize="20dp"
-        app:dotsSpacing="20dp"
-        app:dotsWidthFactor="2.5"
-        app:selectedDotColor="#CCFFFFFF"
-        app:progressMode="true"
-        android:layoutDirection="ltr"/>
+        <!-- Shortcut to the Kukariri app (hidden until the app is installed) -->
+        <ImageView
+            android:id="@+id/kukaririShortcutImageView"
+            android:soundEffectsEnabled="false"
+            android:layout_width="@dimen/dialog_view_app_item_size"
+            android:layout_height="@dimen/dialog_view_app_item_size"
+            android:layout_marginStart="@dimen/activity_horizontal_margin"
+            android:layout_marginTop="@dimen/activity_vertical_margin"
+            android:contentDescription="@string/content_desc_kukariri_shortcut"
+            android:alpha="0.8"
+            android:visibility="gone"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="ImageContrastCheck"
+            tools:src="@mipmap/ic_launcher"
+            tools:visibility="visible" />
+
+        <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
+            android:id="@+id/dotIndicator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/activity_vertical_margin"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:dotsColor="#CCFFFFFF"
+            app:dotsCornerRadius="8dp"
+            app:dotsSize="20dp"
+            app:dotsSpacing="20dp"
+            app:dotsWidthFactor="2.5"
+            app:selectedDotColor="#CCFFFFFF"
+            app:progressMode="true"
+            android:layoutDirection="ltr"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
