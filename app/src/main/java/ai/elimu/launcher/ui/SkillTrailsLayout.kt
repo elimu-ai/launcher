@@ -175,10 +175,13 @@ class SkillTrailsLayout @JvmOverloads constructor(
             path.moveTo(startX, startY)
             path.quadTo(to.x, (startY + endY) / 2, to.x, endY)
         } else {
-            val endX = to.x
-            val endY = to.y - to.radius
-            path.moveTo(globe.x, globe.y + globe.radius)
-            path.quadTo(globe.x, endY, endX, endY)
+            // Leave the globe's lower side, and arrive sideways like the other landscape trails
+            val side = if (to.x > globe.x) 1 else -1
+            val startX = globe.x + side * globe.radius * DIAGONAL
+            val startY = globe.y + globe.radius * DIAGONAL
+            val endX = to.x - side * to.radius
+            path.moveTo(startX, startY)
+            path.quadTo((startX + endX) / 2, to.y, endX, to.y)
         }
         trails.add(Trail(path, 0))
     }
