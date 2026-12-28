@@ -273,14 +273,14 @@ class HomeScreensActivity : AppCompatActivity() {
     private val displayWidth: Int
         get() {
             val displaySize = Point()
-            windowManager.defaultDisplay.getSize(displaySize)
+            windowManager.defaultDisplay.getRealSize(displaySize)
             return displaySize.x
         }
 
     private val displayHeight: Int
         get() {
             val displaySize = Point()
-            windowManager.defaultDisplay.getSize(displaySize)
+            windowManager.defaultDisplay.getRealSize(displaySize)
             return displaySize.y
         }
 
