@@ -8,6 +8,8 @@
     android:gravity="center">
 
     <ImageView
+        android:id="@+id/lockedImageView"
+        android:soundEffectsEnabled="false"
         android:layout_width="@dimen/spaceship_width"
         android:layout_height="@dimen/spaceship_width"
         android:src="@drawable/egma_locked" />

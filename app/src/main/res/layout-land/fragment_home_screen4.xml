@@ -21,12 +21,14 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egraDictationContainer"
             layout="@layout/item_egra_locked" />
 
         <include
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egraMazeClozeContainer"
             layout="@layout/item_egra_locked" />
 
         <include
@@ -46,6 +48,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egmaWordProblemsContainer"
             layout="@layout/item_egma_locked" />
 
         <include

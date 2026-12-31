@@ -43,6 +43,7 @@
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
+            android:id="@+id/egmaShapeNamingContainer"
             layout="@layout/item_egma_locked" />
 
     </LinearLayout>
@@ -57,12 +58,14 @@
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
+            android:id="@+id/egraListeningComprehensionContainer"
             layout="@layout/item_egra_locked" />
 
         <include
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
+            android:id="@+id/egmaQuantityDiscriminationContainer"
             layout="@layout/item_egma_locked" />
 
     </LinearLayout>

@@ -21,18 +21,21 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egraConceptsAboutPrintContainer"
             layout="@layout/item_egra_locked" />
 
         <include
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egraNonwordReadingContainer"
             layout="@layout/item_egra_locked" />
 
         <include
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egraOralReadingFluencyContainer"
             layout="@layout/item_egra_locked" />
     </LinearLayout>
 
@@ -46,6 +49,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egmaAdditionContainer"
             layout="@layout/item_egma_locked" />
 
         <include
@@ -53,12 +57,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginTop="@dimen/activity_vertical_margin"
+            android:id="@+id/egmaSubtractionContainer"
             layout="@layout/item_egma_locked" />
 
         <include
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egmaMultiplicationContainer"
             layout="@layout/item_egma_locked" />
 
     </LinearLayout>
