@@ -12,6 +12,9 @@
 
     <queries>
         <provider android:authorities="${appstoreApplicationId}.provider.application_provider" />
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 
     <application
