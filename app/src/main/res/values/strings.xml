@@ -5,4 +5,27 @@
     <string name="download">Download</string>
     <string name="content_desc_background">Background</string>
     <string name="content_desc_kukariri_shortcut">Open the Kukariri app</string>
+
+    <string name="literacy_skill_oral_vocabulary">🗣️ Oral vocabulary</string>
+    <string name="literacy_skill_listening_comprehension">👂 Listening comprehension</string>
+    <string name="literacy_skill_concepts_about_print">📖 Concepts about print</string>
+    <string name="literacy_skill_phonemic_awareness">🎼 Phonemic awareness</string>
+    <string name="literacy_skill_letter_identification">🔡 Letter identification</string>
+    <string name="literacy_skill_syllable_naming">🧩 Syllable naming</string>
+    <string name="literacy_skill_nonword_reading">👽 Nonword reading</string>
+    <string name="literacy_skill_familiar_word_reading">🔤 Familiar word reading</string>
+    <string name="literacy_skill_oral_reading_fluency">📢 Oral reading fluency</string>
+    <string name="literacy_skill_dictation">✍️ Dictation</string>
+    <string name="literacy_skill_maze_cloze">❓ Reading comprehension</string>
+    <string name="numeracy_skill_shape_identification">🔷 Shape identification</string>
+    <string name="numeracy_skill_shape_naming">🔺 Shape naming</string>
+    <string name="numeracy_skill_oral_counting">🔢 Oral counting</string>
+    <string name="numeracy_skill_one_to_one_correspondence">👆 One-to-one correspondence</string>
+    <string name="numeracy_skill_number_identification">5️⃣ Number identification</string>
+    <string name="numeracy_skill_quantity_discrimination">⚖️ Quantity discrimination</string>
+    <string name="numeracy_skill_missing_number">🕳️ Missing number</string>
+    <string name="numeracy_skill_addition">➕ Addition</string>
+    <string name="numeracy_skill_subtraction">➖ Subtraction</string>
+    <string name="numeracy_skill_multiplication">✖️ Multiplication</string>
+    <string name="numeracy_skill_word_problems">🧮 Word problems</string>
 </resources>
