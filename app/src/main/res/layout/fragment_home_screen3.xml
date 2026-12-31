@@ -17,14 +17,14 @@
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
-            android:id="@+id/egraLocked2"
+            android:id="@+id/egraConceptsAboutPrintContainer"
             layout="@layout/item_egra_locked" />
 
         <include
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
-            android:id="@+id/egmaLocked3"
+            android:id="@+id/egmaAdditionContainer"
             layout="@layout/item_egma_locked" />
 
     </LinearLayout>
@@ -39,14 +39,14 @@
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
-            android:id="@+id/egraLocked3"
+            android:id="@+id/egraNonwordReadingContainer"
             layout="@layout/item_egra_locked" />
 
         <include
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
-            android:id="@+id/egmaLocked4"
+            android:id="@+id/egmaSubtractionContainer"
             layout="@layout/item_egma_locked" />
 
     </LinearLayout>
@@ -61,14 +61,14 @@
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
-            android:id="@+id/egraLocked4"
+            android:id="@+id/egraOralReadingFluencyContainer"
             layout="@layout/item_egra_locked" />
 
         <include
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
-            android:id="@+id/egmaLocked5"
+            android:id="@+id/egmaMultiplicationContainer"
             layout="@layout/item_egma_locked" />
 
     </LinearLayout>

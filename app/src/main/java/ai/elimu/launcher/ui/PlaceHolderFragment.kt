@@ -381,18 +381,18 @@ class PlaceHolderFragment : Fragment() {
 
         // The skills without an unlocked spaceship yet, in the order of their enum values
         private val lockedSkillLabels = mapOf(
-            R.id.egraLocked1 to LiteracySkill.LISTENING_COMPREHENSION.labelResId,
-            R.id.egraLocked2 to LiteracySkill.CONCEPTS_ABOUT_PRINT.labelResId,
-            R.id.egraLocked3 to LiteracySkill.NONWORD_READING.labelResId,
-            R.id.egraLocked4 to LiteracySkill.ORAL_READING_FLUENCY.labelResId,
-            R.id.egraLocked5 to LiteracySkill.DICTATION.labelResId,
-            R.id.egraLocked6 to LiteracySkill.MAZE_CLOZE.labelResId,
-            R.id.egmaLocked1 to NumeracySkill.SHAPE_NAMING.labelResId,
-            R.id.egmaLocked2 to NumeracySkill.QUANTITY_DISCRIMINATION.labelResId,
-            R.id.egmaLocked3 to NumeracySkill.ADDITION.labelResId,
-            R.id.egmaLocked4 to NumeracySkill.SUBTRACTION.labelResId,
-            R.id.egmaLocked5 to NumeracySkill.MULTIPLICATION.labelResId,
-            R.id.egmaLocked6 to NumeracySkill.WORD_PROBLEMS.labelResId,
+            R.id.egraListeningComprehensionContainer to LiteracySkill.LISTENING_COMPREHENSION.labelResId,
+            R.id.egraConceptsAboutPrintContainer to LiteracySkill.CONCEPTS_ABOUT_PRINT.labelResId,
+            R.id.egraNonwordReadingContainer to LiteracySkill.NONWORD_READING.labelResId,
+            R.id.egraOralReadingFluencyContainer to LiteracySkill.ORAL_READING_FLUENCY.labelResId,
+            R.id.egraDictationContainer to LiteracySkill.DICTATION.labelResId,
+            R.id.egraMazeClozeContainer to LiteracySkill.MAZE_CLOZE.labelResId,
+            R.id.egmaShapeNamingContainer to NumeracySkill.SHAPE_NAMING.labelResId,
+            R.id.egmaQuantityDiscriminationContainer to NumeracySkill.QUANTITY_DISCRIMINATION.labelResId,
+            R.id.egmaAdditionContainer to NumeracySkill.ADDITION.labelResId,
+            R.id.egmaSubtractionContainer to NumeracySkill.SUBTRACTION.labelResId,
+            R.id.egmaMultiplicationContainer to NumeracySkill.MULTIPLICATION.labelResId,
+            R.id.egmaWordProblemsContainer to NumeracySkill.WORD_PROBLEMS.labelResId,
         )
 
 
