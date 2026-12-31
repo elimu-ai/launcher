@@ -31,11 +31,10 @@
             android:id="@+id/egraMazeClozeContainer"
             layout="@layout/item_egra_locked" />
 
-        <include
+        <Space
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            layout="@layout/item_egra_locked" />
+            android:layout_weight="1" />
     </LinearLayout>
 
     <LinearLayout
@@ -51,18 +50,16 @@
             android:id="@+id/egmaWordProblemsContainer"
             layout="@layout/item_egma_locked" />
 
-        <include
+        <Space
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_marginTop="@dimen/activity_vertical_margin"
-            layout="@layout/item_egma_locked" />
+            android:layout_marginTop="@dimen/activity_vertical_margin" />
 
-        <include
+        <Space
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            layout="@layout/item_egma_locked" />
+            android:layout_weight="1" />
 
     </LinearLayout>
 

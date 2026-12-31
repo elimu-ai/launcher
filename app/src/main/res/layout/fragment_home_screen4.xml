@@ -42,11 +42,10 @@
             android:id="@+id/egraMazeClozeContainer"
             layout="@layout/item_egra_locked" />
 
-        <include
+        <Space
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
-            android:layout_weight="1"
-            layout="@layout/item_egma_locked" />
+            android:layout_weight="1" />
 
     </LinearLayout>
 
@@ -56,17 +55,15 @@
         android:layout_weight="1"
         android:gravity="center">
 
-        <include
+        <Space
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
-            android:layout_weight="1"
-            layout="@layout/item_egra_locked" />
+            android:layout_weight="1" />
 
-        <include
+        <Space
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
-            android:layout_weight="1"
-            layout="@layout/item_egma_locked" />
+            android:layout_weight="1" />
 
     </LinearLayout>
 
