@@ -38,6 +38,9 @@ class HomeScreensActivity : AppCompatActivity() {
     internal lateinit var soundEffects: SoundEffects
         private set
 
+    internal lateinit var skillNameSpeaker: SkillNameSpeaker
+        private set
+
     private var isRightToLeft = false
 
     private var isPortrait = false
@@ -53,6 +56,7 @@ class HomeScreensActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         soundEffects = SoundEffects(this)
+        skillNameSpeaker = SkillNameSpeaker(this)
         // Let the hardware volume buttons control the volume of the audio effects
         volumeControlStream = AudioManager.STREAM_MUSIC
 
@@ -215,8 +219,15 @@ class HomeScreensActivity : AppCompatActivity() {
         }
     }
 
+    override fun onPause() {
+        // Do not keep speaking after leaving the home screen
+        skillNameSpeaker.stop()
+        super.onPause()
+    }
+
     override fun onDestroy() {
         soundEffects.release()
+        skillNameSpeaker.shutdown()
         super.onDestroy()
     }
 

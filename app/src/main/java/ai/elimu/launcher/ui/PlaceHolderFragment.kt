@@ -190,7 +190,7 @@ class PlaceHolderFragment : Fragment() {
     }
 
     /**
-     * Shows the name of the skill when pressing a locked (gray) spaceship.
+     * Shows and speaks the name of the skill when pressing a locked (gray) spaceship.
      */
     private fun setLockedSpaceshipListeners(rootView: View) {
         lockedSkillLabels.forEach { (spaceshipId, labelResId) ->
@@ -198,6 +198,7 @@ class PlaceHolderFragment : Fragment() {
             spaceship.findViewById<ImageView>(R.id.lockedImageView).setOnClickListener {
                 Timber.i("lockedImageView onClick")
                 playPressSound()
+                speakSkillName(getString(labelResId))
                 // Replace the previous toast, so that repeated presses do not queue up
                 lockedSkillToast?.cancel()
                 lockedSkillToast = Toast.makeText(requireContext(), labelResId, Toast.LENGTH_SHORT)
@@ -219,6 +220,8 @@ class PlaceHolderFragment : Fragment() {
         } else if (numeracySkill != null) {
             dialogTitle = getString(numeracySkill.labelResId)
         }
+
+        dialogTitle?.let { speakSkillName(it) }
 
         val materialDialog = MaterialDialog.Builder(requireContext())
             .customView(R.layout.dialog_apps, true)
@@ -322,6 +325,10 @@ class PlaceHolderFragment : Fragment() {
 
     private fun playPressSound() {
         (activity as? HomeScreensActivity)?.soundEffects?.playPress()
+    }
+
+    private fun speakSkillName(skillLabel: String) {
+        (activity as? HomeScreensActivity)?.skillNameSpeaker?.speak(skillLabel)
     }
 
     override fun onStart() {
