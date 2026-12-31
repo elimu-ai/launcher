@@ -10,4 +10,7 @@
     <item name="spaceship_content_horizontal_bias" type="dimen">0.45</item>
     <dimen name="dialog_view_app_item_size">72dp</dimen>
     <dimen name="dialog_view_app_item_space">8dp</dimen>
+
+    <!-- Overrides the 2dp default of the Material Dialogs library -->
+    <dimen name="md_bg_corner_radius">24dp</dimen>
 </resources>
