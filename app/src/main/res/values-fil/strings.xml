@@ -1,0 +1,24 @@
+<resources>
+    <string name="literacy_skill_oral_vocabulary">🗣️ Pasalitang bokabularyo</string>
+    <string name="literacy_skill_listening_comprehension">👂 Pag-unawa sa pakikinig</string>
+    <string name="literacy_skill_concepts_about_print">📖 Mga konsepto tungkol sa limbag</string>
+    <string name="literacy_skill_phonemic_awareness">🎼 Kamalayan sa tunog</string>
+    <string name="literacy_skill_letter_identification">🔡 Pagkilala ng titik</string>
+    <string name="literacy_skill_syllable_naming">🧩 Pagbasa ng pantig</string>
+    <string name="literacy_skill_nonword_reading">👽 Pagbasa ng imbentong salita</string>
+    <string name="literacy_skill_familiar_word_reading">🔤 Pagbasa ng pamilyar na salita</string>
+    <string name="literacy_skill_oral_reading_fluency">📢 Katatasan sa pagbasa</string>
+    <string name="literacy_skill_dictation">✍️ Diktasyon</string>
+    <string name="literacy_skill_maze_cloze">❓ Pag-unawa sa binasa</string>
+    <string name="numeracy_skill_shape_identification">🔷 Pagtukoy ng hugis</string>
+    <string name="numeracy_skill_shape_naming">🔺 Pagpapangalan ng hugis</string>
+    <string name="numeracy_skill_oral_counting">🔢 Pasalitang pagbilang</string>
+    <string name="numeracy_skill_one_to_one_correspondence">👆 Isa-sa-isang pagtutugma</string>
+    <string name="numeracy_skill_number_identification">5️⃣ Pagkilala ng numero</string>
+    <string name="numeracy_skill_quantity_discrimination">⚖️ Paghahambing ng dami</string>
+    <string name="numeracy_skill_missing_number">🕳️ Nawawalang numero</string>
+    <string name="numeracy_skill_addition">➕ Pagdaragdag</string>
+    <string name="numeracy_skill_subtraction">➖ Pagbabawas</string>
+    <string name="numeracy_skill_multiplication">✖️ Pagpaparami</string>
+    <string name="numeracy_skill_word_problems">🧮 Mga suliraning pasalaysay</string>
+</resources>
