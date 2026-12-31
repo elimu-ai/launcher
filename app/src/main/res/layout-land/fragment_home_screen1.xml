@@ -82,7 +82,7 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_marginBottom="@dimen/activity_vertical_margin"
-                layout="@layout/item_egma_missing_number" />
+                layout="@layout/item_egma_locked" />
 
         </LinearLayout>
     </LinearLayout>

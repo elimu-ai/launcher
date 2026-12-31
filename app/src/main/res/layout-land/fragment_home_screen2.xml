@@ -46,7 +46,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            layout="@layout/item_egma_locked" />
+            layout="@layout/item_egma_missing_number" />
 
         <include
             android:layout_width="0dp"

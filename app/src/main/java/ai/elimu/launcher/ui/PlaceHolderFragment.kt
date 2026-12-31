@@ -137,13 +137,6 @@ class PlaceHolderFragment : Fragment() {
                 // Number Identification
                 initializeDialog(null, NumeracySkill.NUMBER_IDENTIFICATION)
             }
-
-            egmaMissingNumberImageView = rootView.findViewById(R.id.egmaMissingNumberImageView)
-            egmaMissingNumberImageView?.setOnClickListener {
-                Timber.i("egmaMissingNumberImageView onClick")
-                // Missing Number and Quantity Discrimination
-                initializeDialog(null, NumeracySkill.MISSING_NUMBER)
-            }
         } else if (sectionNumber == 2) {
             // 1. EGRA skills
 
@@ -166,7 +159,12 @@ class PlaceHolderFragment : Fragment() {
 
             // 2. EGMA skills
 
-            // TODO
+            egmaMissingNumberImageView = rootView.findViewById(R.id.egmaMissingNumberImageView)
+            egmaMissingNumberImageView?.setOnClickListener {
+                Timber.i("egmaMissingNumberImageView onClick")
+                // Missing Number and Quantity Discrimination
+                initializeDialog(null, NumeracySkill.MISSING_NUMBER)
+            }
         } else if (sectionNumber == 3) {
             // TODO
         } else if (sectionNumber == 4) {
