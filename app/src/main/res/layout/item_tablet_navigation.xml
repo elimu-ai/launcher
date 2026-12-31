@@ -7,6 +7,8 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:padding="8dp"
+    android:clipChildren="false"
+    android:clipToPadding="false"
     tools:layout_width="@dimen/spaceship_width"
     tools:layout_height="@dimen/spaceship_height">
 
@@ -30,4 +32,13 @@
         app:layout_constraintEnd_toEndOf="@id/tabletNavigationImageView"
         app:layout_constraintWidth_percent=".55"
         android:src="@drawable/tablet_navigation" />
+
+    <ai.elimu.launcher.ui.OrbitingMoonView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        app:layout_constraintTop_toTopOf="@id/tabletNavigationImageView"
+        app:layout_constraintBottom_toBottomOf="@id/tabletNavigationImageView"
+        app:layout_constraintStart_toStartOf="@id/tabletNavigationImageView"
+        app:layout_constraintEnd_toEndOf="@id/tabletNavigationImageView" />
 </androidx.constraintlayout.widget.ConstraintLayout>
