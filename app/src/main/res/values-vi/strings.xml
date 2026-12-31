@@ -1,4 +1,9 @@
 <resources>
+    <string name="appstore_needed">elimu.ai Launcher sẽ không hoạt động nếu không có elimu.ai Appstore:\u0020</string>
+    <string name="download">Tải xuống</string>
+    <string name="content_desc_background">Hình nền</string>
+    <string name="content_desc_kukariri_shortcut">Mở ứng dụng Kukariri</string>
+
     <string name="literacy_skill_oral_vocabulary">🗣️ Vốn từ nói</string>
     <string name="literacy_skill_listening_comprehension">👂 Nghe hiểu</string>
     <string name="literacy_skill_concepts_about_print">📖 Khái niệm về chữ in</string>

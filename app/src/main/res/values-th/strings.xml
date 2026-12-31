@@ -1,4 +1,9 @@
 <resources>
+    <string name="appstore_needed">elimu.ai Launcher จะใช้งานไม่ได้หากไม่มี elimu.ai Appstore:\u0020</string>
+    <string name="download">ดาวน์โหลด</string>
+    <string name="content_desc_background">พื้นหลัง</string>
+    <string name="content_desc_kukariri_shortcut">เปิดแอป Kukariri</string>
+
     <string name="literacy_skill_oral_vocabulary">🗣️ คำศัพท์จากการฟังพูด</string>
     <string name="literacy_skill_listening_comprehension">👂 การฟังจับใจความ</string>
     <string name="literacy_skill_concepts_about_print">📖 ความรู้เรื่องสิ่งพิมพ์</string>

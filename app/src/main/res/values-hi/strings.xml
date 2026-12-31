@@ -1,4 +1,9 @@
 <resources>
+    <string name="appstore_needed">elimu.ai ऐपस्टोर के बिना elimu.ai लॉन्चर काम नहीं करेगा:\u0020</string>
+    <string name="download">डाउनलोड करें</string>
+    <string name="content_desc_background">पृष्ठभूमि</string>
+    <string name="content_desc_kukariri_shortcut">Kukariri ऐप खोलें</string>
+
     <string name="literacy_skill_oral_vocabulary">🗣️ मौखिक शब्दावली</string>
     <string name="literacy_skill_listening_comprehension">👂 सुनकर समझना</string>
     <string name="literacy_skill_concepts_about_print">📖 प्रिंट की अवधारणाएँ</string>

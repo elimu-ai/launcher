@@ -1,4 +1,9 @@
 <resources>
+    <string name="appstore_needed">Hindi gagana ang elimu.ai Launcher kung wala ang elimu.ai Appstore:\u0020</string>
+    <string name="download">I-download</string>
+    <string name="content_desc_background">Background</string>
+    <string name="content_desc_kukariri_shortcut">Buksan ang Kukariri app</string>
+
     <string name="literacy_skill_oral_vocabulary">🗣️ Pasalitang bokabularyo</string>
     <string name="literacy_skill_listening_comprehension">👂 Pag-unawa sa pakikinig</string>
     <string name="literacy_skill_concepts_about_print">📖 Mga konsepto tungkol sa limbag</string>
