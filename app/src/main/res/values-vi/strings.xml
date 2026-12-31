@@ -1,0 +1,29 @@
+<resources>
+    <string name="appstore_needed">elimu.ai Launcher sẽ không hoạt động nếu không có elimu.ai Appstore:\u0020</string>
+    <string name="download">Tải xuống</string>
+    <string name="content_desc_background">Hình nền</string>
+    <string name="content_desc_kukariri_shortcut">Mở ứng dụng Kukariri</string>
+
+    <string name="literacy_skill_oral_vocabulary">🗣️ Vốn từ nói</string>
+    <string name="literacy_skill_listening_comprehension">👂 Nghe hiểu</string>
+    <string name="literacy_skill_concepts_about_print">📖 Khái niệm về chữ in</string>
+    <string name="literacy_skill_phonemic_awareness">🎼 Nhận thức âm vị</string>
+    <string name="literacy_skill_letter_identification">🔡 Nhận biết chữ cái</string>
+    <string name="literacy_skill_syllable_naming">🧩 Đọc âm tiết</string>
+    <string name="literacy_skill_nonword_reading">👽 Đọc từ giả</string>
+    <string name="literacy_skill_familiar_word_reading">🔤 Đọc từ quen thuộc</string>
+    <string name="literacy_skill_oral_reading_fluency">📢 Đọc trôi chảy</string>
+    <string name="literacy_skill_dictation">✍️ Nghe viết</string>
+    <string name="literacy_skill_maze_cloze">❓ Đọc hiểu</string>
+    <string name="numeracy_skill_shape_identification">🔷 Nhận dạng hình</string>
+    <string name="numeracy_skill_shape_naming">🔺 Gọi tên hình</string>
+    <string name="numeracy_skill_oral_counting">🔢 Đếm miệng</string>
+    <string name="numeracy_skill_one_to_one_correspondence">👆 Tương ứng một-một</string>
+    <string name="numeracy_skill_number_identification">5️⃣ Nhận biết số</string>
+    <string name="numeracy_skill_quantity_discrimination">⚖️ So sánh số lượng</string>
+    <string name="numeracy_skill_missing_number">🕳️ Số còn thiếu</string>
+    <string name="numeracy_skill_addition">➕ Phép cộng</string>
+    <string name="numeracy_skill_subtraction">➖ Phép trừ</string>
+    <string name="numeracy_skill_multiplication">✖️ Phép nhân</string>
+    <string name="numeracy_skill_word_problems">🧮 Toán đố</string>
+</resources>

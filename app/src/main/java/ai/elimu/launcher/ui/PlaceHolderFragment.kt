@@ -193,9 +193,9 @@ class PlaceHolderFragment : Fragment() {
         if (false) { // TODO
             dialogTitle = "TABLET_NAVIGATION" // TODO
         } else if (literacySkill != null) {
-            dialogTitle = literacySkill.toString()
+            dialogTitle = getString(literacySkill.labelResId)
         } else if (numeracySkill != null) {
-            dialogTitle = numeracySkill.toString()
+            dialogTitle = getString(numeracySkill.labelResId)
         }
 
         val materialDialog = MaterialDialog.Builder(requireContext())

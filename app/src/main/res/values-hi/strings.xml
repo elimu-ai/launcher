@@ -1,0 +1,29 @@
+<resources>
+    <string name="appstore_needed">elimu.ai ऐपस्टोर के बिना elimu.ai लॉन्चर काम नहीं करेगा:\u0020</string>
+    <string name="download">डाउनलोड करें</string>
+    <string name="content_desc_background">पृष्ठभूमि</string>
+    <string name="content_desc_kukariri_shortcut">Kukariri ऐप खोलें</string>
+
+    <string name="literacy_skill_oral_vocabulary">🗣️ मौखिक शब्दावली</string>
+    <string name="literacy_skill_listening_comprehension">👂 सुनकर समझना</string>
+    <string name="literacy_skill_concepts_about_print">📖 प्रिंट की अवधारणाएँ</string>
+    <string name="literacy_skill_phonemic_awareness">🎼 ध्वनि जागरूकता</string>
+    <string name="literacy_skill_letter_identification">🔡 अक्षर पहचान</string>
+    <string name="literacy_skill_syllable_naming">🧩 शब्दांश पढ़ना</string>
+    <string name="literacy_skill_nonword_reading">👽 निरर्थक शब्द पढ़ना</string>
+    <string name="literacy_skill_familiar_word_reading">🔤 परिचित शब्द पढ़ना</string>
+    <string name="literacy_skill_oral_reading_fluency">📢 धाराप्रवाह पढ़ना</string>
+    <string name="literacy_skill_dictation">✍️ श्रुतलेख</string>
+    <string name="literacy_skill_maze_cloze">❓ पढ़कर समझना</string>
+    <string name="numeracy_skill_shape_identification">🔷 आकृति पहचान</string>
+    <string name="numeracy_skill_shape_naming">🔺 आकृतियों के नाम</string>
+    <string name="numeracy_skill_oral_counting">🔢 मौखिक गिनती</string>
+    <string name="numeracy_skill_one_to_one_correspondence">👆 एक-से-एक मिलान</string>
+    <string name="numeracy_skill_number_identification">5️⃣ संख्या पहचान</string>
+    <string name="numeracy_skill_quantity_discrimination">⚖️ मात्रा की तुलना</string>
+    <string name="numeracy_skill_missing_number">🕳️ लुप्त संख्या</string>
+    <string name="numeracy_skill_addition">➕ जोड़</string>
+    <string name="numeracy_skill_subtraction">➖ घटाव</string>
+    <string name="numeracy_skill_multiplication">✖️ गुणा</string>
+    <string name="numeracy_skill_word_problems">🧮 इबारती सवाल</string>
+</resources>
