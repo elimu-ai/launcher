@@ -14,6 +14,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.animation.LinearInterpolator
 import android.widget.LinearLayout
+import android.widget.Space
 import androidx.core.content.ContextCompat
 import kotlin.math.hypot
 import kotlin.math.max
@@ -95,7 +96,8 @@ class SkillTrailsLayout @JvmOverloads constructor(
     private fun updateTrails() {
         trails.clear()
 
-        val nodes = mutableListOf<Node>()
+        // A null node is an empty slot, which keeps the other spaceships in their rows/columns
+        val nodes = mutableListOf<Node?>()
         collectNodes(this, nodes)
         // The first page also has the Tablet Navigation globe, followed by 3 + 3 spaceships
         val globe = if (nodes.size % 2 == 1) nodes.removeAt(0) else null
@@ -104,8 +106,8 @@ class SkillTrailsLayout @JvmOverloads constructor(
         val isPortrait = resources.displayMetrics.run { heightPixels > widthPixels }
         // Portrait layouts list the spaceships row by row (literacy, numeracy, literacy, ...),
         // while landscape layouts list all literacy spaceships before the numeracy ones
-        val literacy: List<Node>
-        val numeracy: List<Node>
+        val literacy: List<Node?>
+        val numeracy: List<Node?>
         if (isPortrait) {
             literacy = nodes.filterIndexed { index, _ -> index % 2 == 0 }
             numeracy = nodes.filterIndexed { index, _ -> index % 2 == 1 }
@@ -115,9 +117,9 @@ class SkillTrailsLayout @JvmOverloads constructor(
         }
 
         // The globe leads to the first numeracy skill
-        globe?.let { addCurveFromGlobe(it, numeracy.first(), isPortrait) }
+        globe?.let { addCurveFromGlobe(it, numeracy.first()!!, isPortrait) }
 
-        for (chain in listOf(literacy, numeracy)) {
+        for (chain in listOf(literacy.filterNotNull(), numeracy.filterNotNull())) {
             val first = chain.first()
             val last = chain.last()
             val isRtl = layoutDirection == View.LAYOUT_DIRECTION_RTL
@@ -150,11 +152,13 @@ class SkillTrailsLayout @JvmOverloads constructor(
     }
 
     /** The spaceships are the children of the innermost rows/columns. */
-    private fun collectNodes(parent: ViewGroup, nodes: MutableList<Node>) {
+    private fun collectNodes(parent: ViewGroup, nodes: MutableList<Node?>) {
         for (i in 0 until parent.childCount) {
             val child = parent.getChildAt(i)
             if (child is LinearLayout) {
                 collectNodes(child, nodes)
+            } else if (child is Space) {
+                nodes.add(null)
             } else {
                 // Unlike the view's position on screen, this is not affected by its rotation animation
                 val bounds = Rect(0, 0, child.width, child.height)
