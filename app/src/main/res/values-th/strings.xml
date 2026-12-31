@@ -1,0 +1,24 @@
+<resources>
+    <string name="literacy_skill_oral_vocabulary">🗣️ คำศัพท์จากการฟังพูด</string>
+    <string name="literacy_skill_listening_comprehension">👂 การฟังจับใจความ</string>
+    <string name="literacy_skill_concepts_about_print">📖 ความรู้เรื่องสิ่งพิมพ์</string>
+    <string name="literacy_skill_phonemic_awareness">🎼 การตระหนักรู้เสียง</string>
+    <string name="literacy_skill_letter_identification">🔡 การรู้จักตัวอักษร</string>
+    <string name="literacy_skill_syllable_naming">🧩 การอ่านพยางค์</string>
+    <string name="literacy_skill_nonword_reading">👽 การอ่านคำที่ไม่มีความหมาย</string>
+    <string name="literacy_skill_familiar_word_reading">🔤 การอ่านคำคุ้นเคย</string>
+    <string name="literacy_skill_oral_reading_fluency">📢 ความคล่องในการอ่าน</string>
+    <string name="literacy_skill_dictation">✍️ การเขียนตามคำบอก</string>
+    <string name="literacy_skill_maze_cloze">❓ ความเข้าใจในการอ่าน</string>
+    <string name="numeracy_skill_shape_identification">🔷 การระบุรูปร่าง</string>
+    <string name="numeracy_skill_shape_naming">🔺 การบอกชื่อรูปร่าง</string>
+    <string name="numeracy_skill_oral_counting">🔢 การนับปากเปล่า</string>
+    <string name="numeracy_skill_one_to_one_correspondence">👆 การจับคู่หนึ่งต่อหนึ่ง</string>
+    <string name="numeracy_skill_number_identification">5️⃣ การรู้จักตัวเลข</string>
+    <string name="numeracy_skill_quantity_discrimination">⚖️ การเปรียบเทียบจำนวน</string>
+    <string name="numeracy_skill_missing_number">🕳️ จำนวนที่หายไป</string>
+    <string name="numeracy_skill_addition">➕ การบวก</string>
+    <string name="numeracy_skill_subtraction">➖ การลบ</string>
+    <string name="numeracy_skill_multiplication">✖️ การคูณ</string>
+    <string name="numeracy_skill_word_problems">🧮 โจทย์ปัญหา</string>
+</resources>
