@@ -52,6 +52,8 @@ class PlaceHolderFragment : Fragment() {
     private var egmaOralCountingContainer: ConstraintLayout? = null
     private var egmaOralCountingImageView: ImageView? = null
 
+    private var egmaOneToOneCorrespondenceImageView: ImageView? = null
+
     private var egmaNumberIdentificationImageView: ImageView? = null
 
     private var egmaMissingNumberImageView: ImageView? = null
@@ -128,6 +130,14 @@ class PlaceHolderFragment : Fragment() {
                 Timber.i("egmaOralCountingImageView onClick")
                 // Oral Counting
                 initializeDialog(null, NumeracySkill.ORAL_COUNTING)
+            }
+
+            egmaOneToOneCorrespondenceImageView =
+                rootView.findViewById(R.id.egmaOneToOneCorrespondenceImageView)
+            egmaOneToOneCorrespondenceImageView?.setOnClickListener {
+                Timber.i("egmaOneToOneCorrespondenceImageView onClick")
+                // One-to-One Correspondence
+                initializeDialog(null, NumeracySkill.ONE_TO_ONE_CORRESPONDENCE)
             }
 
             egmaNumberIdentificationImageView =

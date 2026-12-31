@@ -75,14 +75,14 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_marginTop="@dimen/activity_vertical_margin"
-                layout="@layout/item_egma_number_identification" />
+                layout="@layout/item_egma_one_to_one_correspondence" />
 
             <include
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_marginBottom="@dimen/activity_vertical_margin"
-                layout="@layout/item_egma_locked" />
+                layout="@layout/item_egma_number_identification" />
 
         </LinearLayout>
     </LinearLayout>
