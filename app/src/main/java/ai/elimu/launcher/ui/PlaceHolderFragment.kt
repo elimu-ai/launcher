@@ -52,6 +52,8 @@ class PlaceHolderFragment : Fragment() {
     private var egmaOralCountingContainer: ConstraintLayout? = null
     private var egmaOralCountingImageView: ImageView? = null
 
+    private var egmaOneToOneCorrespondenceImageView: ImageView? = null
+
     private var egmaNumberIdentificationImageView: ImageView? = null
 
     private var egmaMissingNumberImageView: ImageView? = null
@@ -130,19 +132,20 @@ class PlaceHolderFragment : Fragment() {
                 initializeDialog(null, NumeracySkill.ORAL_COUNTING)
             }
 
+            egmaOneToOneCorrespondenceImageView =
+                rootView.findViewById(R.id.egmaOneToOneCorrespondenceImageView)
+            egmaOneToOneCorrespondenceImageView?.setOnClickListener {
+                Timber.i("egmaOneToOneCorrespondenceImageView onClick")
+                // One-to-One Correspondence
+                initializeDialog(null, NumeracySkill.ONE_TO_ONE_CORRESPONDENCE)
+            }
+
             egmaNumberIdentificationImageView =
                 rootView.findViewById(R.id.egmaNumberIdentificationImageView)
             egmaNumberIdentificationImageView?.setOnClickListener {
                 Timber.i("egmaNumberIdentificationImageView onClick")
                 // Number Identification
                 initializeDialog(null, NumeracySkill.NUMBER_IDENTIFICATION)
-            }
-
-            egmaMissingNumberImageView = rootView.findViewById(R.id.egmaMissingNumberImageView)
-            egmaMissingNumberImageView?.setOnClickListener {
-                Timber.i("egmaMissingNumberImageView onClick")
-                // Missing Number and Quantity Discrimination
-                initializeDialog(null, NumeracySkill.MISSING_NUMBER)
             }
         } else if (sectionNumber == 2) {
             // 1. EGRA skills
@@ -166,7 +169,12 @@ class PlaceHolderFragment : Fragment() {
 
             // 2. EGMA skills
 
-            // TODO
+            egmaMissingNumberImageView = rootView.findViewById(R.id.egmaMissingNumberImageView)
+            egmaMissingNumberImageView?.setOnClickListener {
+                Timber.i("egmaMissingNumberImageView onClick")
+                // Missing Number and Quantity Discrimination
+                initializeDialog(null, NumeracySkill.MISSING_NUMBER)
+            }
         } else if (sectionNumber == 3) {
             // TODO
         } else if (sectionNumber == 4) {

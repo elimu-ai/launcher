@@ -54,7 +54,7 @@
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
-            layout="@layout/item_egma_number_identification" />
+            layout="@layout/item_egma_one_to_one_correspondence" />
 
     </LinearLayout>
 
@@ -74,7 +74,7 @@
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
-            layout="@layout/item_egma_missing_number" />
+            layout="@layout/item_egma_number_identification" />
 
     </LinearLayout>
 
