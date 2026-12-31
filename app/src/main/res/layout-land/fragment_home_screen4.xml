@@ -21,18 +21,21 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egraLocked5"
             layout="@layout/item_egra_locked" />
 
         <include
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egraLocked6"
             layout="@layout/item_egra_locked" />
 
         <include
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egraLocked7"
             layout="@layout/item_egra_locked" />
     </LinearLayout>
 
@@ -46,6 +49,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egmaLocked6"
             layout="@layout/item_egma_locked" />
 
         <include
@@ -53,12 +57,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginTop="@dimen/activity_vertical_margin"
+            android:id="@+id/egmaLocked7"
             layout="@layout/item_egma_locked" />
 
         <include
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
+            android:id="@+id/egmaLocked8"
             layout="@layout/item_egma_locked" />
 
     </LinearLayout>

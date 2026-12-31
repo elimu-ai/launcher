@@ -16,6 +16,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.GridLayout
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.fragment.app.Fragment
 import com.afollestad.materialdialogs.GravityEnum
@@ -57,6 +58,8 @@ class PlaceHolderFragment : Fragment() {
     private var egmaNumberIdentificationImageView: ImageView? = null
 
     private var egmaMissingNumberImageView: ImageView? = null
+
+    private var lockedSkillToast: Toast? = null
 
 
     override fun onCreateView(
@@ -181,7 +184,26 @@ class PlaceHolderFragment : Fragment() {
             // TODO
         }
 
+        setLockedSpaceshipListeners(rootView)
+
         return rootView
+    }
+
+    /**
+     * Shows the name of the skill when pressing a locked (gray) spaceship.
+     */
+    private fun setLockedSpaceshipListeners(rootView: View) {
+        lockedSkillLabels.forEach { (spaceshipId, labelResId) ->
+            val spaceship = rootView.findViewById<View>(spaceshipId) ?: return@forEach
+            spaceship.findViewById<ImageView>(R.id.lockedImageView).setOnClickListener {
+                Timber.i("lockedImageView onClick")
+                playPressSound()
+                // Replace the previous toast, so that repeated presses do not queue up
+                lockedSkillToast?.cancel()
+                lockedSkillToast = Toast.makeText(requireContext(), labelResId, Toast.LENGTH_SHORT)
+                    .apply { show() }
+            }
+        }
     }
 
     private fun initializeDialog(literacySkill: LiteracySkill?, numeracySkill: NumeracySkill?) {
@@ -356,6 +378,22 @@ class PlaceHolderFragment : Fragment() {
         private const val EXTRA_NUMERACY_SKILL = "ai.elimu.extra.NUMERACY_SKILL"
 
         private const val ARG_SECTION_NUMBER = "section_number"
+
+        // The skills without an unlocked spaceship yet, in the order of their enum values
+        private val lockedSkillLabels = mapOf(
+            R.id.egraLocked1 to LiteracySkill.LISTENING_COMPREHENSION.labelResId,
+            R.id.egraLocked2 to LiteracySkill.CONCEPTS_ABOUT_PRINT.labelResId,
+            R.id.egraLocked3 to LiteracySkill.NONWORD_READING.labelResId,
+            R.id.egraLocked4 to LiteracySkill.ORAL_READING_FLUENCY.labelResId,
+            R.id.egraLocked5 to LiteracySkill.DICTATION.labelResId,
+            R.id.egraLocked6 to LiteracySkill.MAZE_CLOZE.labelResId,
+            R.id.egmaLocked1 to NumeracySkill.SHAPE_NAMING.labelResId,
+            R.id.egmaLocked2 to NumeracySkill.QUANTITY_DISCRIMINATION.labelResId,
+            R.id.egmaLocked3 to NumeracySkill.ADDITION.labelResId,
+            R.id.egmaLocked4 to NumeracySkill.SUBTRACTION.labelResId,
+            R.id.egmaLocked5 to NumeracySkill.MULTIPLICATION.labelResId,
+            R.id.egmaLocked6 to NumeracySkill.WORD_PROBLEMS.labelResId,
+        )
 
 
         fun newInstance(sectionNumber: Int): PlaceHolderFragment {
