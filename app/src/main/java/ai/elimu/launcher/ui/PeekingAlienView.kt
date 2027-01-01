@@ -106,6 +106,8 @@ class PeekingAlienView @JvmOverloads constructor(
             if (!animator.isStarted) animator.start()
         } else {
             animator.cancel()
+            progress = STILL_PROGRESS
+            invalidate()
         }
     }
 
