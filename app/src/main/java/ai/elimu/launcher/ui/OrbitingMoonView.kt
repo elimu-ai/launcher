@@ -84,8 +84,7 @@ class OrbitingMoonView @JvmOverloads constructor(
         )
         // Keep the light coming from the same direction, regardless of the orbit's tilt
         canvas.rotate(-ORBIT_TILT_DEGREES)
-        // The moon looks a bit smaller when it is farther away
-        val moonRadius = earthRadius * MOON_SIZE * (1 + DEPTH_SCALE * depth)
+        val moonRadius = earthRadius * MOON_SIZE
         canvas.scale(moonRadius, moonRadius)
 
         canvas.drawCircle(0f, 0f, 1f, moonPaint)
@@ -120,11 +119,10 @@ class OrbitingMoonView @JvmOverloads constructor(
         private const val EARTH_SIZE = 0.915f
 
         // Relative to the earth's radius. The orbit passes below the tablet icon on the globe.
-        private const val MOON_SIZE = 0.13f
+        private const val MOON_SIZE = 0.27f // The real moon/earth diameter ratio
         private const val ORBIT_WIDTH = 1.12f
-        private const val ORBIT_HEIGHT = 0.7f
+        private const val ORBIT_HEIGHT = 0.87f
 
         private const val ORBIT_TILT_DEGREES = -18f
-        private const val DEPTH_SCALE = 0.1f
     }
 }
