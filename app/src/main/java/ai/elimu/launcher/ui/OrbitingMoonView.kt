@@ -15,6 +15,7 @@ import android.os.Parcelable
 import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.animation.LinearInterpolator
 import kotlin.math.PI
 import kotlin.math.cos
@@ -66,6 +67,9 @@ class OrbitingMoonView @JvmOverloads constructor(
 
     /** Whether the current touch gesture started on the moon. */
     private var isPressingMoon = false
+    private var pressX = 0f
+    private var pressY = 0f
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
 
     // The moon is drawn with a radius of 1, and then moved and scaled into place
     private val moonPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -158,10 +162,19 @@ class OrbitingMoonView @JvmOverloads constructor(
     override fun onTouchEvent(event: MotionEvent): Boolean {
         when (event.actionMasked) {
             // Other touches are passed on to the globe below
-            MotionEvent.ACTION_DOWN -> isPressingMoon = isOnMoon(event.x, event.y)
+            MotionEvent.ACTION_DOWN -> {
+                isPressingMoon = isOnMoon(event.x, event.y)
+                pressX = event.x
+                pressY = event.y
+                return isPressingMoon
+            }
+            // A finger which is dragged away is not a press
+            MotionEvent.ACTION_MOVE ->
+                if (hypot(event.x - pressX, event.y - pressY) > touchSlop) isPressingMoon = false
             MotionEvent.ACTION_UP -> if (isPressingMoon) performClick()
+            MotionEvent.ACTION_CANCEL -> isPressingMoon = false
         }
-        return isPressingMoon
+        return true
     }
 
     private fun isOnMoon(x: Float, y: Float): Boolean {
