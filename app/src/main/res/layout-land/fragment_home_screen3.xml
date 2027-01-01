@@ -47,10 +47,9 @@
 
         <include
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
-            android:id="@+id/egmaAdditionContainer"
-            layout="@layout/item_egma_locked" />
+            layout="@layout/item_egma_addition" />
 
         <include
             android:layout_width="0dp"
