@@ -2,6 +2,7 @@ package ai.elimu.launcher.ui
 
 import android.animation.ValueAnimator
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -48,6 +49,20 @@ class OrbitingMoonView @JvmOverloads constructor(
     }
 
     private val earthOutline = Path()
+
+    // The Activity is re-created when the theme changes
+    private val isDarkTheme = resources.configuration.uiMode and
+        Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+
+    // The moon's glow in the dark theme, also drawn with a radius of 1
+    private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        shader = RadialGradient(
+            0f, 0f, GLOW_SIZE,
+            intArrayOf(Color.argb(220, 255, 250, 210), Color.argb(90, 255, 245, 180), Color.TRANSPARENT),
+            floatArrayOf(1 / GLOW_SIZE, 0.6f, 1f),
+            Shader.TileMode.CLAMP,
+        )
+    }
 
     /** Whether the current touch gesture started on the moon. */
     private var isPressingMoon = false
@@ -111,6 +126,9 @@ class OrbitingMoonView @JvmOverloads constructor(
         val moonRadius = earthRadius * MOON_SIZE
         canvas.scale(moonRadius, moonRadius)
 
+        if (isDarkTheme) {
+            canvas.drawCircle(0f, 0f, GLOW_SIZE, glowPaint)
+        }
         canvas.drawCircle(0f, 0f, 1f, moonPaint)
         canvas.drawCircle(-0.35f, -0.2f, 0.22f, craterPaint)
         canvas.drawCircle(0.3f, 0.35f, 0.28f, craterPaint)
@@ -220,6 +238,7 @@ class OrbitingMoonView @JvmOverloads constructor(
         // Relative to the earth's radius. The orbit passes below the tablet icon on the globe.
         private const val MOON_SIZE = 0.27f // The real moon/earth diameter ratio
         private const val ORBIT_WIDTH = 1.12f
+        private const val GLOW_SIZE = 2.2f // Relative to the moon's radius
         private const val ORBIT_HEIGHT = 0.87f
 
         private const val ORBIT_TILT_DEGREES = -18f
