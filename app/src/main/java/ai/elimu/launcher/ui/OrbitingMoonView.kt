@@ -2,17 +2,25 @@ package ai.elimu.launcher.ui
 
 import android.animation.ValueAnimator
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PointF
 import android.graphics.RadialGradient
 import android.graphics.Shader
+import android.os.Bundle
+import android.os.Parcelable
 import android.util.AttributeSet
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.animation.LinearInterpolator
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
@@ -42,6 +50,26 @@ class OrbitingMoonView @JvmOverloads constructor(
     }
 
     private val earthOutline = Path()
+
+    // The Activity is re-created when the theme changes
+    private val isDarkTheme = resources.configuration.uiMode and
+        Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+
+    // The moon's glow in the dark theme, also drawn with a radius of 1
+    private val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        shader = RadialGradient(
+            0f, 0f, GLOW_SIZE,
+            intArrayOf(Color.argb(220, 255, 250, 210), Color.argb(90, 255, 245, 180), Color.TRANSPARENT),
+            floatArrayOf(1 / GLOW_SIZE, 0.6f, 1f),
+            Shader.TileMode.CLAMP,
+        )
+    }
+
+    /** Whether the current touch gesture started on the moon. */
+    private var isPressingMoon = false
+    private var pressX = 0f
+    private var pressY = 0f
+    private val touchSlop = ViewConfiguration.get(context).scaledTouchSlop
 
     // The moon is drawn with a radius of 1, and then moved and scaled into place
     private val moonPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -102,6 +130,9 @@ class OrbitingMoonView @JvmOverloads constructor(
         val moonRadius = earthRadius * MOON_SIZE
         canvas.scale(moonRadius, moonRadius)
 
+        if (isDarkTheme) {
+            canvas.drawCircle(0f, 0f, GLOW_SIZE, glowPaint)
+        }
         canvas.drawCircle(0f, 0f, 1f, moonPaint)
         canvas.drawCircle(-0.35f, -0.2f, 0.22f, craterPaint)
         canvas.drawCircle(0.3f, 0.35f, 0.28f, craterPaint)
@@ -128,11 +159,71 @@ class OrbitingMoonView @JvmOverloads constructor(
         canvas.restore()
     }
 
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            // Other touches are passed on to the globe below
+            MotionEvent.ACTION_DOWN -> {
+                isPressingMoon = isOnMoon(event.x, event.y)
+                pressX = event.x
+                pressY = event.y
+                return isPressingMoon
+            }
+            // A finger which is dragged away is not a press
+            MotionEvent.ACTION_MOVE ->
+                if (hypot(event.x - pressX, event.y - pressY) > touchSlop) isPressingMoon = false
+            MotionEvent.ACTION_UP -> if (isPressingMoon) performClick()
+            MotionEvent.ACTION_CANCEL -> isPressingMoon = false
+        }
+        return true
+    }
+
+    private fun isOnMoon(x: Float, y: Float): Boolean {
+        val angle = 2 * PI.toFloat() * progress
+        val earthRadius = earthRadius()
+        val isBehindEarth = sin(angle) < 0 && hypot(x - width / 2f, y - height / 2f) < earthRadius
+        if (isBehindEarth) return false
+
+        val moon = moonCentre(angle)
+        // The moon is small and moving, so accept touches which are close to it
+        val touchRadius = max(earthRadius * MOON_SIZE, MIN_TOUCH_RADIUS_DP * resources.displayMetrics.density)
+        return hypot(x - moon.x, y - moon.y) <= touchRadius
+    }
+
+    /** The moon's position on the tilted orbit, in view coordinates. */
+    private fun moonCentre(angle: Float): PointF {
+        val earthRadius = earthRadius()
+        val orbitX = cos(angle) * earthRadius * ORBIT_WIDTH
+        val orbitY = sin(angle) * earthRadius * ORBIT_HEIGHT
+        val tilt = ORBIT_TILT_DEGREES * PI.toFloat() / 180
+        return PointF(
+            width / 2f + orbitX * cos(tilt) - orbitY * sin(tilt),
+            height / 2f + orbitX * sin(tilt) + orbitY * cos(tilt),
+        )
+    }
+
+    // Keep the moon where it was when the theme is changed, which re-creates the Activity
+    override fun onSaveInstanceState(): Parcelable = Bundle().apply {
+        putParcelable(STATE_SUPER, super.onSaveInstanceState())
+        putFloat(STATE_PROGRESS, progress)
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onRestoreInstanceState(state: Parcelable?) {
+        val bundle = state as? Bundle ?: return super.onRestoreInstanceState(state)
+        super.onRestoreInstanceState(bundle.getParcelable(STATE_SUPER))
+        progress = bundle.getFloat(STATE_PROGRESS, START_PROGRESS)
+    }
+
     override fun onWindowVisibilityChanged(visibility: Int) {
         super.onWindowVisibilityChanged(visibility)
         // Respect the user's "Remove animations" setting: the moon then stays still
         if (visibility == VISIBLE && ValueAnimator.areAnimatorsEnabled()) {
-            if (!animator.isStarted) animator.start()
+            if (!animator.isStarted) {
+                // Continue from the current position
+                val resumeFrom = (progress - START_PROGRESS).mod(1f)
+                animator.start()
+                animator.currentPlayTime = (resumeFrom * ORBIT_DURATION_MS).toLong()
+            }
         } else {
             animator.cancel()
         }
@@ -146,6 +237,11 @@ class OrbitingMoonView @JvmOverloads constructor(
     companion object {
         private const val ORBIT_DURATION_MS = 12_000L
 
+        private const val MIN_TOUCH_RADIUS_DP = 24
+
+        private const val STATE_SUPER = "super"
+        private const val STATE_PROGRESS = "progress"
+
         /** Where the moon starts (and stays, if animations are disabled): in front of the earth. */
         private const val START_PROGRESS = 0.125f
 
@@ -155,6 +251,7 @@ class OrbitingMoonView @JvmOverloads constructor(
         // Relative to the earth's radius. The orbit passes below the tablet icon on the globe.
         private const val MOON_SIZE = 0.27f // The real moon/earth diameter ratio
         private const val ORBIT_WIDTH = 1.12f
+        private const val GLOW_SIZE = 2.2f // Relative to the moon's radius
         private const val ORBIT_HEIGHT = 0.87f
 
         private const val ORBIT_TILT_DEGREES = -18f
