@@ -57,6 +57,17 @@ class OrbitingMoonView @JvmOverloads constructor(
         color = Color.argb(70, 80, 80, 100)
     }
 
+    // A soft-edged shadow, also drawn with a radius of 1
+    private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        val color = Color.argb(120, 0, 0, 30)
+        shader = RadialGradient(
+            0f, 0f, 1f,
+            intArrayOf(color, color, Color.TRANSPARENT),
+            floatArrayOf(0f, 0.6f, 1f),
+            Shader.TileMode.CLAMP,
+        )
+    }
+
     override fun onSizeChanged(width: Int, height: Int, oldWidth: Int, oldHeight: Int) {
         super.onSizeChanged(width, height, oldWidth, oldHeight)
         earthOutline.rewind()
@@ -70,6 +81,10 @@ class OrbitingMoonView @JvmOverloads constructor(
         // How close the moon is to the viewer: from -1 (far side) to 1 (near side)
         val depth = sin(angle)
         val earthRadius = earthRadius()
+
+        if (depth > 0) {
+            drawShadow(canvas, angle, depth)
+        }
 
         canvas.save()
         if (depth < 0) {
@@ -91,6 +106,25 @@ class OrbitingMoonView @JvmOverloads constructor(
         canvas.drawCircle(-0.35f, -0.2f, 0.22f, craterPaint)
         canvas.drawCircle(0.3f, 0.35f, 0.28f, craterPaint)
         canvas.drawCircle(0.35f, -0.45f, 0.14f, craterPaint)
+        canvas.restore()
+    }
+
+    /** The moon's shadow on the earth, pulled towards the centre so that it stays on the globe. */
+    private fun drawShadow(canvas: Canvas, angle: Float, depth: Float) {
+        val earthRadius = earthRadius()
+
+        canvas.save()
+        canvas.clipPath(earthOutline)
+        canvas.translate(width / 2f, height / 2f)
+        canvas.rotate(ORBIT_TILT_DEGREES)
+        canvas.translate(
+            cos(angle) * earthRadius * ORBIT_WIDTH * SHADOW_DISTANCE,
+            depth * earthRadius * ORBIT_HEIGHT * SHADOW_DISTANCE,
+        )
+        canvas.scale(earthRadius * MOON_SIZE, earthRadius * MOON_SIZE)
+        // Fade in and out as the moon passes by
+        shadowPaint.alpha = (255 * depth).toInt()
+        canvas.drawCircle(0f, 0f, 1f, shadowPaint)
         canvas.restore()
     }
 
@@ -124,5 +158,8 @@ class OrbitingMoonView @JvmOverloads constructor(
         private const val ORBIT_HEIGHT = 0.87f
 
         private const val ORBIT_TILT_DEGREES = -18f
+
+        /** The shadow's distance from the earth's centre, relative to the moon's. */
+        private const val SHADOW_DISTANCE = 0.65f
     }
 }
