@@ -59,6 +59,8 @@ class PlaceHolderFragment : Fragment() {
 
     private var egmaMissingNumberImageView: ImageView? = null
 
+    private var egmaAdditionImageView: ImageView? = null
+
     private var lockedSkillToast: Toast? = null
 
 
@@ -185,7 +187,14 @@ class PlaceHolderFragment : Fragment() {
                 initializeDialog(null, NumeracySkill.MISSING_NUMBER)
             }
         } else if (sectionNumber == 3) {
-            // TODO
+            // EGMA skills
+
+            egmaAdditionImageView = rootView.findViewById(R.id.egmaAdditionImageView)
+            egmaAdditionImageView?.setOnClickListener {
+                Timber.i("egmaAdditionImageView onClick")
+                // Addition
+                initializeDialog(null, NumeracySkill.ADDITION)
+            }
         } else if (sectionNumber == 4) {
             // TODO
         }
@@ -406,7 +415,6 @@ class PlaceHolderFragment : Fragment() {
             R.id.egraMazeClozeContainer to LiteracySkill.MAZE_CLOZE.labelResId,
             R.id.egmaShapeNamingContainer to NumeracySkill.SHAPE_NAMING.labelResId,
             R.id.egmaQuantityDiscriminationContainer to NumeracySkill.QUANTITY_DISCRIMINATION.labelResId,
-            R.id.egmaAdditionContainer to NumeracySkill.ADDITION.labelResId,
             R.id.egmaSubtractionContainer to NumeracySkill.SUBTRACTION.labelResId,
             R.id.egmaMultiplicationContainer to NumeracySkill.MULTIPLICATION.labelResId,
             R.id.egmaWordProblemsContainer to NumeracySkill.WORD_PROBLEMS.labelResId,
