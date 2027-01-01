@@ -13,7 +13,7 @@ android {
         minSdkVersion 29
         targetSdkVersion 36
         versionCode 2002023
-        versionName "2.2.23-SNAPSHOT"
+        versionName "2.2.23"
         testInstrumentationRunner("androidx.test.runner.AndroidJUnitRunner")
     }
 
