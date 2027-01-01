@@ -321,6 +321,10 @@ class PlaceHolderFragment : Fragment() {
                 appGridLayout.addView(appView, gridLayoutParams)
             }
         }
+
+        if (appGridLayout.childCount == 0) {
+            customView.findViewById<View>(R.id.peekingAlienView).visibility = View.VISIBLE
+        }
     }
 
     private fun playPressSound() {

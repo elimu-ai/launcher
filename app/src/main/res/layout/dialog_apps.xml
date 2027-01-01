@@ -11,4 +11,10 @@
 
         <!-- Programmatically add dialog_apps_app_view.xml -->
     </GridLayout>
+
+    <ai.elimu.launcher.ui.PeekingAlienView
+        android:id="@+id/peekingAlienView"
+        android:layout_width="match_parent"
+        android:layout_height="160dp"
+        android:visibility="gone" />
 </RelativeLayout>
