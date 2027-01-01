@@ -6,13 +6,19 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PointF
 import android.graphics.RadialGradient
 import android.graphics.Shader
+import android.os.Bundle
+import android.os.Parcelable
 import android.util.AttributeSet
+import android.view.MotionEvent
 import android.view.View
 import android.view.animation.LinearInterpolator
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.hypot
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
 
@@ -42,6 +48,9 @@ class OrbitingMoonView @JvmOverloads constructor(
     }
 
     private val earthOutline = Path()
+
+    /** Whether the current touch gesture started on the moon. */
+    private var isPressingMoon = false
 
     // The moon is drawn with a radius of 1, and then moved and scaled into place
     private val moonPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -128,11 +137,62 @@ class OrbitingMoonView @JvmOverloads constructor(
         canvas.restore()
     }
 
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            // Other touches are passed on to the globe below
+            MotionEvent.ACTION_DOWN -> isPressingMoon = isOnMoon(event.x, event.y)
+            MotionEvent.ACTION_UP -> if (isPressingMoon) performClick()
+        }
+        return isPressingMoon
+    }
+
+    private fun isOnMoon(x: Float, y: Float): Boolean {
+        val angle = 2 * PI.toFloat() * progress
+        val earthRadius = earthRadius()
+        val isBehindEarth = sin(angle) < 0 && hypot(x - width / 2f, y - height / 2f) < earthRadius
+        if (isBehindEarth) return false
+
+        val moon = moonCentre(angle)
+        // The moon is small and moving, so accept touches which are close to it
+        val touchRadius = max(earthRadius * MOON_SIZE, MIN_TOUCH_RADIUS_DP * resources.displayMetrics.density)
+        return hypot(x - moon.x, y - moon.y) <= touchRadius
+    }
+
+    /** The moon's position on the tilted orbit, in view coordinates. */
+    private fun moonCentre(angle: Float): PointF {
+        val earthRadius = earthRadius()
+        val orbitX = cos(angle) * earthRadius * ORBIT_WIDTH
+        val orbitY = sin(angle) * earthRadius * ORBIT_HEIGHT
+        val tilt = ORBIT_TILT_DEGREES * PI.toFloat() / 180
+        return PointF(
+            width / 2f + orbitX * cos(tilt) - orbitY * sin(tilt),
+            height / 2f + orbitX * sin(tilt) + orbitY * cos(tilt),
+        )
+    }
+
+    // Keep the moon where it was when the theme is changed, which re-creates the Activity
+    override fun onSaveInstanceState(): Parcelable = Bundle().apply {
+        putParcelable(STATE_SUPER, super.onSaveInstanceState())
+        putFloat(STATE_PROGRESS, progress)
+    }
+
+    @Suppress("DEPRECATION")
+    override fun onRestoreInstanceState(state: Parcelable?) {
+        val bundle = state as? Bundle ?: return super.onRestoreInstanceState(state)
+        super.onRestoreInstanceState(bundle.getParcelable(STATE_SUPER))
+        progress = bundle.getFloat(STATE_PROGRESS, START_PROGRESS)
+    }
+
     override fun onWindowVisibilityChanged(visibility: Int) {
         super.onWindowVisibilityChanged(visibility)
         // Respect the user's "Remove animations" setting: the moon then stays still
         if (visibility == VISIBLE && ValueAnimator.areAnimatorsEnabled()) {
-            if (!animator.isStarted) animator.start()
+            if (!animator.isStarted) {
+                // Continue from the current position
+                val resumeFrom = (progress - START_PROGRESS).mod(1f)
+                animator.start()
+                animator.currentPlayTime = (resumeFrom * ORBIT_DURATION_MS).toLong()
+            }
         } else {
             animator.cancel()
         }
@@ -145,6 +205,11 @@ class OrbitingMoonView @JvmOverloads constructor(
 
     companion object {
         private const val ORBIT_DURATION_MS = 12_000L
+
+        private const val MIN_TOUCH_RADIUS_DP = 24
+
+        private const val STATE_SUPER = "super"
+        private const val STATE_PROGRESS = "progress"
 
         /** Where the moon starts (and stays, if animations are disabled): in front of the earth. */
         private const val START_PROGRESS = 0.125f

@@ -95,6 +95,12 @@ class PlaceHolderFragment : Fragment() {
             }
 
 
+            rootView.findViewById<OrbitingMoonView>(R.id.orbitingMoonView).setOnClickListener {
+                Timber.i("orbitingMoonView onClick")
+                (activity as HomeScreensActivity).soundEffects.playPress()
+                DarkTheme.toggle(requireContext())
+            }
+
             // 2. EGRA skills
             egraOralVocabularyContainer =
                 rootView.findViewById(R.id.egraOralVocabularyContainer)
