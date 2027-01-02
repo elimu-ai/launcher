@@ -44,6 +44,8 @@ class PlaceHolderFragment : Fragment() {
 
     private var egraLetterIdentificationImageView: ImageView? = null
 
+    private var egraListeningComprehensionImageView: ImageView? = null
+
     private var egraSyllableNamingImageView: ImageView? = null
 
     private var egraFamiliarWordReadingImageView: ImageView? = null
@@ -110,8 +112,7 @@ class PlaceHolderFragment : Fragment() {
                 rootView.findViewById(R.id.egraOralVocabularyImageView)
             egraOralVocabularyImageView?.setOnClickListener {
                 Timber.i("egraOralVocabularyImageView onClick")
-                // Oral Vocabulary and Listening Comprehension
-                // TODO: include LiteracySkill.LISTENING_COMPREHENSION
+                // Oral Vocabulary
                 initializeDialog(LiteracySkill.ORAL_VOCABULARY, null)
             }
 
@@ -175,6 +176,15 @@ class PlaceHolderFragment : Fragment() {
                 Timber.i("egraFamiliarWordReadingImageView onClick")
                 // Familiar Word Reading
                 initializeDialog(LiteracySkill.FAMILIAR_WORD_READING, null)
+            }
+
+
+            egraListeningComprehensionImageView =
+                rootView.findViewById(R.id.egraListeningComprehensionImageView)
+            egraListeningComprehensionImageView?.setOnClickListener {
+                Timber.i("egraListeningComprehensionImageView onClick")
+                // Listening Comprehension
+                initializeDialog(LiteracySkill.LISTENING_COMPREHENSION, null)
             }
 
 
@@ -407,7 +417,6 @@ class PlaceHolderFragment : Fragment() {
 
         // The skills without an unlocked spaceship yet, in the order of their enum values
         private val lockedSkillLabels = mapOf(
-            R.id.egraListeningComprehensionContainer to LiteracySkill.LISTENING_COMPREHENSION.labelResId,
             R.id.egraConceptsAboutPrintContainer to LiteracySkill.CONCEPTS_ABOUT_PRINT.labelResId,
             R.id.egraNonwordReadingContainer to LiteracySkill.NONWORD_READING.labelResId,
             R.id.egraOralReadingFluencyContainer to LiteracySkill.ORAL_READING_FLUENCY.labelResId,
