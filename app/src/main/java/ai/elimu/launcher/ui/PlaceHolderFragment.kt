@@ -116,6 +116,14 @@ class PlaceHolderFragment : Fragment() {
                 initializeDialog(LiteracySkill.ORAL_VOCABULARY, null)
             }
 
+            egraListeningComprehensionImageView =
+                rootView.findViewById(R.id.egraListeningComprehensionImageView)
+            egraListeningComprehensionImageView?.setOnClickListener {
+                Timber.i("egraListeningComprehensionImageView onClick")
+                // Listening Comprehension
+                initializeDialog(LiteracySkill.LISTENING_COMPREHENSION, null)
+            }
+
             egraPhonemicAwarenessContainer =
                 rootView.findViewById(R.id.egraPhonemicAwarenessContainer)
             egraPhonemicAwarenessImageView =
@@ -124,14 +132,6 @@ class PlaceHolderFragment : Fragment() {
                 Timber.i("egraPhonemicAwarenessImageView onClick")
                 // Phonemic Awareness
                 initializeDialog(LiteracySkill.PHONEMIC_AWARENESS, null)
-            }
-
-            egraLetterIdentificationImageView =
-                rootView.findViewById(R.id.egraLetterIdentificationImageView)
-            egraLetterIdentificationImageView?.setOnClickListener {
-                Timber.i("egraLetterIdentificationImageView onClick")
-                // Letter Identification
-                initializeDialog(LiteracySkill.LETTER_IDENTIFICATION, null)
             }
 
 
@@ -162,6 +162,14 @@ class PlaceHolderFragment : Fragment() {
         } else if (sectionNumber == 2) {
             // 1. EGRA skills
 
+            egraLetterIdentificationImageView =
+                rootView.findViewById(R.id.egraLetterIdentificationImageView)
+            egraLetterIdentificationImageView?.setOnClickListener {
+                Timber.i("egraLetterIdentificationImageView onClick")
+                // Letter Identification
+                initializeDialog(LiteracySkill.LETTER_IDENTIFICATION, null)
+            }
+
             egraSyllableNamingImageView =
                 rootView.findViewById(R.id.egraSyllableNamingImageView)
             egraSyllableNamingImageView?.setOnClickListener {
@@ -176,15 +184,6 @@ class PlaceHolderFragment : Fragment() {
                 Timber.i("egraFamiliarWordReadingImageView onClick")
                 // Familiar Word Reading
                 initializeDialog(LiteracySkill.FAMILIAR_WORD_READING, null)
-            }
-
-
-            egraListeningComprehensionImageView =
-                rootView.findViewById(R.id.egraListeningComprehensionImageView)
-            egraListeningComprehensionImageView?.setOnClickListener {
-                Timber.i("egraListeningComprehensionImageView onClick")
-                // Listening Comprehension
-                initializeDialog(LiteracySkill.LISTENING_COMPREHENSION, null)
             }
 
 

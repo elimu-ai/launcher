@@ -21,6 +21,12 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
+            layout="@layout/item_egra_letter_identification" />
+
+        <include
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
             layout="@layout/item_egra_syllable_naming" />
 
         <include
@@ -28,12 +34,6 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             layout="@layout/item_egra_familiar_word_reading" />
-
-        <include
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            layout="@layout/item_egra_listening_comprehension" />
 
     </LinearLayout>
     <LinearLayout

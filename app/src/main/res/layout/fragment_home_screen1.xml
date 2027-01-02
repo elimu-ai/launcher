@@ -49,7 +49,7 @@
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
-            layout="@layout/item_egra_phonemic_awareness" />
+            layout="@layout/item_egra_listening_comprehension" />
 
         <include
             android:layout_width="0dp"
@@ -69,7 +69,7 @@
             android:layout_width="0dp"
             android:layout_height="@dimen/spaceship_height"
             android:layout_weight="1"
-            layout="@layout/item_egra_letter_identification" />
+            layout="@layout/item_egra_phonemic_awareness" />
 
         <include
             android:layout_width="0dp"

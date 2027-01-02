@@ -48,10 +48,10 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:layout_marginTop="@dimen/activity_vertical_margin"
-                layout="@layout/item_egra_phonemic_awareness" />
+                layout="@layout/item_egra_listening_comprehension" />
 
             <include
-                layout="@layout/item_egra_letter_identification"
+                layout="@layout/item_egra_phonemic_awareness"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
