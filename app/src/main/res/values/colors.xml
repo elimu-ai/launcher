@@ -9,6 +9,9 @@
     <color name="star_white">#FFFFFF</color>
     <color name="star_yellow">#FFEB3B</color>
 
+    <!-- 50% opaque, to put more emphasis on the apps than on the skill title -->
+    <color name="skill_title">#80FFFFFF</color>
+
     <!-- Drawn on top of the background image (darkened in the dark theme) -->
     <color name="background_dim">#00000000</color>
 </resources>
