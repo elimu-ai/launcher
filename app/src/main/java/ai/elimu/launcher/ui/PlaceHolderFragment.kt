@@ -251,6 +251,7 @@ class PlaceHolderFragment : Fragment() {
             .customView(R.layout.dialog_apps, true)
             .theme(Theme.DARK)
             .title(dialogTitle ?: "")
+            .titleColorRes(R.color.skill_title)
             .titleGravity(GravityEnum.CENTER)
             .show()
         // The dialog has its own window, so the volume stream needs to be set here as well
